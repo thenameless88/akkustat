@@ -102,8 +102,8 @@ struct ContentView: View {
             Seg(items: TimeRange.allCases.map { ($0, $0.label) }, sel: $range)
 
             if pts.count < 2 {
-                Text(L("Collecting data – one sample a minute. The curves will appear here in a few minutes.",
-                       "Még gyűlnek az adatok – percenként mérek. Pár perc múlva itt lesznek a görbék."))
+                Text(L("Collecting data – one sample every 30 seconds. The curves will appear here in a few minutes.",
+                       "Még gyűlnek az adatok – 30 másodpercenként mérek. Pár perc múlva itt lesznek a görbék."))
                     .foregroundStyle(.secondary).font(.callout)
                     .frame(maxWidth: .infinity, minHeight: 120)
             } else {

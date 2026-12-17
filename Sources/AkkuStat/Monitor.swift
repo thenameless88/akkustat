@@ -11,7 +11,7 @@ struct ProcPower: Identifiable {
 
 @MainActor
 final class Monitor: ObservableObject {
-    static let interval: TimeInterval = 60
+    static let interval: TimeInterval = 30
 
     @Published private(set) var samples: [Sample] = []
     @Published private(set) var latest: Sample?
@@ -33,7 +33,7 @@ final class Monitor: ObservableObject {
             setLaunchAtLogin(true)
         }
         samples = store.load()
-        store.rewrite(samples)       // drop rows older than 60 days
+        store.rewrite(samples)       // drop rows older than 30 days
         if CommandLine.arguments.contains("--snapshot") {   // offscreen render: show stored data only
             latest = samples.last; info = Sampler.info(); summary = Stats.summary(samples); return
         }

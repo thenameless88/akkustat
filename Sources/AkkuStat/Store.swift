@@ -2,7 +2,7 @@ import Foundation
 
 /// Sample storage: ~/Library/Application Support/AkkuStat/samples.jsonl
 final class Store {
-    static let keepDays: Double = 60
+    static let keepDays: Double = 30
     let dir: URL
     let file: URL
     private let enc: JSONEncoder = {

@@ -134,7 +134,7 @@ enum Stats {
         let s = samples.filter { $0.t >= from }
         guard !s.isEmpty else { return [] }
         let span = Date().timeIntervalSince(from)
-        let bucket = max(60, span / 500)   // at most ~500 points
+        let bucket = max(30, span / 500)   // at most ~500 points
         var out: [Point] = []
         var seg = 0
         var acc: [Sample] = []

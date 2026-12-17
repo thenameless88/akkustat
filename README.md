@@ -33,12 +33,12 @@ Requires macOS 14 or later. Built and tested on an Apple Silicon MacBook Pro (M5
 
 ## How it works
 
-- One sample a minute, plus one at sleep, wake and when the charger is plugged in or out.
+- One sample every 30 seconds, plus one at sleep, wake and when the charger is plugged in or out.
 - Power is read from `AppleSmartBattery` in IOKit (`PowerTelemetryData.SystemLoad`, or voltage × current
   as a fallback). Brightness comes from the private `DisplayServices` framework on the built-in display.
 - A gap of more than 3 minutes between samples on battery counts as sleep, so awake and asleep drain are
   kept apart. Time when the app wasn't running also falls into this gap.
-- Data stays on your Mac, in `~/Library/Application Support/AkkuStat/samples.jsonl` (60 days kept).
+- Data stays on your Mac, in `~/Library/Application Support/AkkuStat/samples.jsonl` (30 days kept).
   The app has no network access and sends nothing anywhere.
 
 ## Build from source
